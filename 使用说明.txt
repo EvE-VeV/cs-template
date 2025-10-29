@@ -1,0 +1,89 @@
+================================================================
+           CAS LaTeX 空白模板 - 使用说明
+================================================================
+
+这是一个干净的学术论文模板，已删除所有示例内容。
+
+📦 包含内容：
+  - main.tex                主文件
+  - sec01-08_*.tex         8个空白章节
+  - references.bib         参考文献库（含示例）
+  - figures/               图片文件夹
+  - 编译和清理脚本
+
+🚀 开始使用：
+
+  1. 运行编译脚本：
+     ./compile.sh
+  
+  2. 修改论文信息（编辑 main.tex）：
+     - 第76行：论文标题
+     - 第79-88行：作者信息
+     - 第93行：机构地址
+     - 第99-101行：摘要
+     - 第104-114行：关键词
+  
+  3. 编写章节内容：
+     - sec01_introduction.tex      引言
+     - sec02_background.tex        背景
+     - sec03_related_work.tex      相关工作
+     - sec04_methodology.tex       方法
+     - sec05_implementation.tex    实现
+     - sec06_evaluation.tex        评估
+     - sec07_discussion.tex        讨论
+     - sec08_conclusion.tex        结论
+  
+  4. 添加参考文献：
+     编辑 references.bib
+     在文中使用 \citep{标签} 引用
+  
+  5. 添加图片：
+     - 放入 figures/ 文件夹
+     - 使用 \includegraphics{figures/图片.png}
+
+💡 常用命令：
+
+  编译：
+  ./compile.sh
+  
+  手动编译：
+  pdflatex main.tex
+  bibtex main
+  pdflatex main.tex
+  pdflatex main.tex
+  
+  清理：
+  ./clean.sh
+
+⚠️ 注意：
+  - 首次编译需要运行完整流程（4次）
+  - 修改参考文献后需要重新编译
+  - 不要修改 .cls 和 .sty 文件
+  - 图片格式：PNG、PDF、JPG
+
+📖 章节说明：
+
+  每个章节文件都包含：
+  - 章节标题（\section{}）
+  - 写作提示（注释）
+  - 子章节示例
+  
+  可根据需要添加或删除章节。
+
+🔄 单栏/双栏切换：
+
+  修改 main.tex 第7行：
+  双栏：\documentclass[a4paper,fleqn]{cas-dc}
+  单栏：\documentclass[a4paper,fleqn]{cas-sc}
+
+✅ 提交前检查：
+  - 所有章节已完成
+  - 图表都有标题和引用
+  - 参考文献格式正确
+  - 编译无错误
+  - 作者信息正确
+
+================================================================
+                   开始写作吧！
+================================================================
+

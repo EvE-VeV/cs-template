@@ -1,0 +1,144 @@
+%% 
+%% CAS LaTeX 模板 - 双栏格式
+%% 
+%% 基于 Elsevier CAS-DC 文档类
+%% 
+
+\documentclass[a4paper,fleqn]{cas-dc}
+
+% 参考文献格式
+\usepackage[authoryear,longnamesfirst]{natbib}
+
+%%%Author macros
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+%%%
+
+\usepackage{listings}
+\usepackage{color}
+\usepackage{makecell}
+\usepackage{longtable}
+
+% 代码设置
+\lstset{
+  language=C,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  basicstyle=\ttfamily,
+  columns=flexible,
+  stringstyle=\color{mauve},
+  frame=single,
+  breaklines=true,
+  tabsize=3,
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\lstdefinelanguage{diff}{
+  morecomment=[f][\color{blue}]{@@},
+  morecomment=[f][\color{red}]-,
+  morecomment=[f][\color{codegreen}]+,
+  morecomment=[f][\color{red}]{---},
+  morecomment=[f][\color{codegreen}]{+++},
+}
+
+% 图表相关包
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{cleveref}
+\usepackage{svg}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage[justification=centering]{caption}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{algorithmicx}
+\usepackage[noend]{algpseudocode}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{color}
+\usepackage{bbding}
+\usepackage{filecontents}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% Paper Title
+\title[mode=title]{Your Paper Title Here}   
+
+% First Author
+\author[1]{First Author Name}[type=editor,auid=000,bioid=1]
+\ead[url]{author1@university.edu}
+
+% Second Author
+\author[1]{Second Author Name}[auid=001,bioid=2]
+\ead[url]{author2@university.edu}
+
+% Corresponding Author (if second author is corresponding)
+% \author[1]{Second Author Name}[auid=001,bioid=2]
+% \cormark[1]
+% \ead[url]{author2@university.edu}
+
+% Institution Address
+\address[1]{Your University/Institution, City, Postal Code, Country}
+
+% Corresponding Author Note
+\cortext[cor1]{Corresponding author}
+
+% Abstract
+\begin{abstract}
+Write your abstract here. The abstract should concisely summarize the research background, methods, main findings, and conclusions. Recommended length: 150-250 words.
+\end{abstract}
+
+% Keywords
+\begin{keywords}
+Keyword 1
+
+Keyword 2
+
+Keyword 3
+
+Keyword 4
+
+Keyword 5
+\end{keywords}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%% 正文内容 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 引言
+\input{sec01_introduction}
+
+% 背景知识
+\input{sec02_background}
+
+% 相关工作
+\input{sec03_related_work}
+
+% 方法/设计
+\input{sec04_methodology}
+
+% 实现
+\input{sec05_implementation}
+
+% 实验评估
+\input{sec06_evaluation}
+
+% 讨论
+\input{sec07_discussion}
+
+% 结论
+\input{sec08_conclusion}
+
+%%%%%%%%%%%%%%%%%%%% 参考文献 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+
+\end{document}
+
